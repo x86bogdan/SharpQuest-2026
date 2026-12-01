@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Capstone.Core.ViewModels"
+        xmlns:c="using:SharpQuest.Contracts"
+        x:Class="Capstone.Ui.MainWindow"
+        x:DataType="vm:CatalogueViewModel"
+        Width="760" Height="480"
+        Title="Pokédex">
+
+  <!--
+    Every binding below names something on CatalogueViewModel and nothing else. There is no code
+    in the code-behind: that is the test you can run without a test runner.
+    x:DataType is what makes the bindings compiled (Avalonia 12's default): a misspelt name is a build error.
+  -->
+  <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="2*,3*" Margin="12" ColumnSpacing="12" RowSpacing="8">
+
+    <TextBox Grid.Row="0" Grid.Column="0"
+             PlaceholderText="Search"
+             Text="{Binding Filter, Mode=TwoWay}" />
+
+    <Button Grid.Row="0" Grid.Column="1"
+            HorizontalAlignment="Right"
+            Content="Delete"
+            Command="{Binding RemoveCommand}" />
+
+    <ListBox Grid.Row="1" Grid.Column="0"
+             ItemsSource="{Binding Items}"
+             SelectedItem="{Binding Selected, Mode=TwoWay}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="c:IItem">
+          <TextBlock Text="{Binding DisplayName}" />
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <TextBlock Grid.Row="1" Grid.Column="1"
+               Text="{Binding Details}"
+               TextWrapping="Wrap"
+               VerticalAlignment="Top" />
+
+    <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+               Text="{Binding Count, StringFormat='{}{0} showing'}"
+               Opacity="0.7" />
+  </Grid>
+</Window>

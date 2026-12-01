@@ -1,0 +1,15 @@
+<!--
+  Copy this next to Directory.Packages.props (as Directory.Packages.local.props) and put in the
+  version you actually installed. That file is yours: `sq update` never replaces it.
+
+  12.1.2 was the current stable Avalonia on 2026-09-18 and targets net10.0 directly. Use whatever
+  `dotnet new avalonia.app` gives you rather than this number — the three versions just have to
+  match each other.
+-->
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+  </ItemGroup>
+</Project>
