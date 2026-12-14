@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Your capstone's domain: types, logic, storage. Everything the tests check lives here. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\contracts\SharpQuest.Contracts\SharpQuest.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      Lab 11. No versions here: Directory.Packages.props pins them for the whole course (EF Core 9.0.20),
+      so everyone in the room has the same one. Mismatched versions are a classic way to lose the first half hour.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- What `dotnet ef` needs to read this project. PrivateAssets: it stays here and doesn't leak into anything that references Core. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

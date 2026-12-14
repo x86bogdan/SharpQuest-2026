@@ -1,0 +1,50 @@
+# A client for your API, in a text file. Put the cursor on a request and click "Send Request"
+# (Visual Studio, Rider, or VS Code with the REST Client extension). Requests are separated by ###.
+#
+# The key is NOT in this file — this file is committed. It comes from a file next to this one
+# that is in .gitignore:
+#   Visual Studio / VS Code:  a file called .env containing one line:   CAPSTONE_KEY=<the key you set with user-secrets>
+#   Rider:                    http-client.private.env.json  →  { "dev": { "key": "<the key>" } }  and use {{key}} below
+
+@host = http://localhost:5080
+@key = {{$dotenv CAPSTONE_KEY}}
+
+### Everything — a browser can do this one too
+GET {{host}}/items
+
+### One of them
+GET {{host}}/items/pkmn-025
+
+### One that isn't there: expect 404
+GET {{host}}/items/pkmn-404
+
+### Add one — needs the key
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{ "id": "pkmn-133", "species": "Eevee", "primaryType": "Normal", "level": 9, "habitat": "Celadon City" }
+
+### The same again: expect 409
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{ "id": "pkmn-133", "species": "Eevee", "primaryType": "Normal", "level": 9 }
+
+### No key: expect 401
+POST {{host}}/items
+Content-Type: application/json
+
+{ "id": "pkmn-150", "species": "Mewtwo", "primaryType": "Psychic", "level": 70 }
+
+### Not a Pokémon: expect 400
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{ "id": "pkmn-000" }
+
+### Remove it
+DELETE {{host}}/items/pkmn-133
+X-Api-Key: {{key}}

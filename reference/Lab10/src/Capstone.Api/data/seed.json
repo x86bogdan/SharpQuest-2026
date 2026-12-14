@@ -1,0 +1,6 @@
+[
+  { "id": "pkmn-001", "species": "Bulbasaur", "primaryType": "Grass", "level": 5, "habitat": "Viridian Forest" },
+  { "id": "pkmn-004", "species": "Charmander", "primaryType": "Fire", "level": 7, "nickname": "Ember", "trainer": "Ash" },
+  { "id": "pkmn-006", "species": "Charizard", "primaryType": "Fire", "secondaryType": "Dragon", "level": 36, "habitat": "Mt. Silver" },
+  { "id": "pkmn-025", "species": "Pikachu", "primaryType": "Electric", "level": 12, "trainer": "Ash" }
+]

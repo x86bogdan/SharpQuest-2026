@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    The web API: a third front end over the same model, next to Capstone.App (the console) and Capstone.Ui (the window).
+    Keep it thin. Routes, status codes and the key check live here; everything about Pokémon stays in Capstone.Core.
+
+    Made with `dotnet new web -o src/Capstone.Api`, then trimmed: Directory.Build.props already sets
+    the target framework, nullable and implicit usings for every project in the repository.
+  -->
+  <PropertyGroup>
+    <!--
+      `dotnet user-secrets init` wrote this. It names a folder in your user profile — outside the repository —
+      where `dotnet user-secrets set` keeps the key. The Id isn't secret; what's in the folder is.
+    -->
+    <UserSecretsId>sharpquest-capstone-api</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Capstone.Core\Capstone.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="data\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
